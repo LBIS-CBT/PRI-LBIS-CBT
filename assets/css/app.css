@@ -444,5 +444,5 @@ footer { color: #e4e0e2; }
 html,body{min-height:100%;}
 body{min-height:100vh;display:flex;flex-direction:column;}
 .page-shell{flex:1;justify-content:flex-start;}
-.page-shell .login-panel{margin:auto 0;}
+.page-shell .login-panel{margin:0 auto;}
 .page-shell>.tups-footer{margin-top:auto;}
