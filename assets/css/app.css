@@ -440,3 +440,9 @@ footer { color: #e4e0e2; }
 .tups-footer a{color:#171717;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .tups-footer a:hover{color:#781d37}
 .tups-footer em{font-style:italic}
+/* FOOTER POSITION FIX: pages stretch vertically and keep the footer at the bottom. */
+html,body{min-height:100%;}
+body{min-height:100vh;display:flex;flex-direction:column;}
+.page-shell{flex:1;justify-content:flex-start;}
+.page-shell .login-panel{margin:auto 0;}
+.page-shell>.tups-footer{margin-top:auto;}
