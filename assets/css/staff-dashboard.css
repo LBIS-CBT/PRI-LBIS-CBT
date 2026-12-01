@@ -360,3 +360,7 @@
 
 .dashboard-footer.tups-footer{background:#fff;color:#171717;font-size:14px}
 .dashboard-footer.tups-footer{background:#fff;color:#171717;font-size:14px}
+/* Keep the Staff Dashboard footer at the bottom of the page. */
+.dashboard-body{min-height:100vh;display:flex;flex-direction:column;}
+.dashboard-shell{flex:1 0 auto;min-height:0;}
+.dashboard-body>.tups-footer{margin-top:auto;}
