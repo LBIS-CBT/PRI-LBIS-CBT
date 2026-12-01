@@ -168,3 +168,7 @@
 
 .student-footer.tups-footer{background:#fff;color:#171717;font-size:14px}
 .student-footer.tups-footer{background:#fff;color:#171717;font-size:14px}
+/* Keep the Student Dashboard footer below the content at the page base. */
+.student-dashboard-page{min-height:100vh;display:flex;flex-direction:column;}
+.student-dashboard-main{flex:1 0 auto;}
+.student-dashboard-page>.tups-footer{margin-top:auto;}
