@@ -501,3 +501,8 @@ body.admin-body #admin-layout .main-area .content-area .student-modal-card h3 {
   color: #292629 !important;
   -webkit-text-fill-color: #292629 !important;
 }
+/* Keep the Admin footer at the bottom of the viewport or after long content. */
+.admin-layout{min-height:100vh;}
+.main-area{min-height:100vh;}
+.content-area{flex:1 0 auto;}
+.main-area>.tups-footer{margin-top:auto;}
