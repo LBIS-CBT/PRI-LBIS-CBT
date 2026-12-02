@@ -220,9 +220,23 @@
         const optionList=document.createElement("ol");optionList.type="A";
         (Array.isArray(question.options)?question.options:[]).forEach(option=>{
           let optionText=typeof option==="string"?option:(option&&(option.text||option.label||option.value))||String(option??"");
-          optionText=String(optionText).replace(/^\\s*[A-D]\\s*[.)-]\\s*/i,"");
+          optionText=String(optionText).replace(/^\s*[A-D]\s*[.)-]\s*/i,"");
           const li=document.createElement("li");li.textContent=optionText;optionList.appendChild(li);
         });
+        if(optionList.childElementCount)options.appendChild(optionList);
+        else options.appendChild(document.createTextNode(" No options available."));
+        const isCorrect=question.response_status==="correct";
+        const response=document.createElement("p");response.className="student-answer-response "+(isCorrect?"correct":"incorrect");
+        response.textContent="Your answer: "+(question.selected_answer??"Missing MCQ response");
+        const correct=document.createElement("p");correct.className="student-answer-correct";
+        correct.textContent="Correct answer: "+(question.correct_answer??"Not available");
+        const state=question.response_status||"not_answered";
+        const outcome=document.createElement("span");outcome.className="student-answer-outcome "+state;
+        outcome.textContent=state==="correct"?"Correct":state==="incorrect"?"Incorrect":"Missing MCQ response";
+        const marks=document.createElement("p");marks.className="student-answer-marks";
+        marks.textContent="Marks: "+Number(question.marks_awarded||0)+" / "+Number(question.marks||0);
+        item.append(qTitle,prompt,options,response,correct,outcome,marks);review.appendChild(item);
+      });
       if(!review.childElementCount){const empty=document.createElement("p");empty.textContent="Question-by-question review is not available for this examination.";review.appendChild(empty);}
       panel.append(stats,submitted,actions,reviewHeading,review);
       row.append(subject,button);resultsList.append(row,panel);
