@@ -74,6 +74,14 @@ function renderPreview(questions, stats, form, candidateFields = [], textFields 
     const heading = document.createElement("h4");
     heading.textContent = (index + 1) + ". " + (question.question_text || "Untitled question");
     article.appendChild(heading);
+    if (question.question_image_url) {
+      const image = document.createElement("img");
+      image.className = "google-import-question-image";
+      image.src = question.question_image_url;
+      image.alt = "Question image";
+      image.loading = "lazy";
+      article.appendChild(image);
+    }
 
     const isTheoryMcq = Array.isArray(question.options) && question.options.length === 1;
     if (isTheoryMcq) {
