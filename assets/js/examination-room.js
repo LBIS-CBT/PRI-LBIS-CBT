@@ -136,6 +136,14 @@
         top.append(label, note);
         const heading = document.createElement("h3");
         heading.textContent = q.question_text || "Question text unavailable.";
+        if (q.question_image_url) {
+          const image = document.createElement("img");
+          image.className = "exam-question-image";
+          image.src = q.question_image_url;
+          image.alt = "Question image";
+          image.loading = "lazy";
+          article.appendChild(image);
+        }
         const instruction = document.createElement("p");
         instruction.textContent = "Write your answer on the examination paper. No answer is required in the CBT.";
         article.append(top, heading, instruction);
@@ -153,6 +161,17 @@
     ui.number.textContent = `MCQ ${currentIndex + 1} OF ${objectiveQuestions.length}`;
     ui.marks.textContent = `${Number(q.marks) || 0} ${Number(q.marks) === 1 ? "mark" : "marks"}`;
     ui.question.textContent = q.question_text || "Question text unavailable.";
+    const oldQuestionImage = document.getElementById("exam-question-image");
+    if (oldQuestionImage) oldQuestionImage.remove();
+    if (q.question_image_url) {
+      const image = document.createElement("img");
+      image.id = "exam-question-image";
+      image.className = "exam-question-image";
+      image.src = q.question_image_url;
+      image.alt = "Question image";
+      image.loading = "lazy";
+      ui.question.insertAdjacentElement("afterend", image);
+    }
     ui.instruction.textContent = "Select one answer. All objective questions must be answered.";
     ui.options.replaceChildren();
     (q.options || []).forEach((choice, index) => {
