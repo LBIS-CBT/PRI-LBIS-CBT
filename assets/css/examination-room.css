@@ -69,3 +69,7 @@
 .theory-submit-row button{display:inline-flex;align-self:flex-start;flex:0 0 auto;width:auto;min-width:220px;max-width:280px}
 @media(max-width:650px){.theory-stage{padding:18px}.theory-submit-row{align-items:flex-start;flex-direction:column}.theory-submit-row button{width:auto;max-width:100%}}
 .exam-footer.tups-footer{background:#fff;color:#171717;font-size:14px}
+
+/* Google Forms question image */
+.exam-question-image,.google-import-question-image{display:block;width:auto;max-width:100%;max-height:420px;height:auto;object-fit:contain;margin:14px 0 18px;border:1px solid #e2dfe1;border-radius:8px;background:#fff}
+.theory-question-card .exam-question-image{margin:12px 0 16px}
