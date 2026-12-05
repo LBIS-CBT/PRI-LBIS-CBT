@@ -506,3 +506,21 @@ body.admin-body #admin-layout .main-area .content-area .student-modal-card h3 {
 .main-area{min-height:100vh;}
 .content-area{flex:1 0 auto;}
 .main-area>.tups-footer{margin-top:auto;}
+
+
+/* Compact Results Centre table: keep all result columns visible on desktop. */
+.results-table-card .table-scroll{overflow-x:auto}
+.results-table-card .results-list-table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;font-size:10px}
+.results-table-card .results-list-table th,
+.results-table-card .results-list-table td{padding:9px 6px;font-size:10px;line-height:1.35;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.results-table-card .results-list-table th:nth-child(1){width:19%}
+.results-table-card .results-list-table th:nth-child(2){width:17%}
+.results-table-card .results-list-table th:nth-child(3){width:8%}
+.results-table-card .results-list-table th:nth-child(4){width:8%}
+.results-table-card .results-list-table th:nth-child(5){width:7%}
+.results-table-card .results-list-table th:nth-child(6){width:10%}
+.results-table-card .results-list-table th:nth-child(7){width:18%}
+.results-table-card .results-list-table th:nth-child(8){width:13%}
+.results-table-card .results-list-table td:last-child{white-space:nowrap}
+.results-table-card .results-list-table td:last-child button{padding:7px 12px;font-size:10px;min-width:58px}
+@media(max-width:760px){.results-table-card .table-scroll{overflow-x:auto}.results-table-card .results-list-table{min-width:760px}}
